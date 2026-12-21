@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="SkillBridge home">
+        <span class="logo"><svg viewBox="0 0 40 40"><path d="M20 4.5c-7.5 0-13.5 6-13.5 13.5C6.5 28 20 36 20 36S33.5 28 33.5 18C33.5 10.5 27.5 4.5 20 4.5Z" fill="currentColor"/><path d="m13.5 19 4 4 8.5-9" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>Skill<span>Bridge</span></span>
+      </a>
+      <button class="menu-button" type="button" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="nav-links">
+        <a class="active" href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#courses">Courses</a>
+        <a class="login" href="register.html">Login <span>→</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid container">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Learn. Grow. Succeed.</p>
+          <h1>Bridge Your Skills.<br><em>Build Your Future.</em></h1>
+          <p class="hero-text">Gain job-ready skills, discover career paths, and connect with opportunities that match your potential.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="register.html">Get Started <span>→</span></a>
+            <a class="button secondary" href="#courses">Explore Careers</a>
+          </div>
+          <div class="learner-proof">
+            <div class="avatars"><span>A</span><span>M</span><span>J</span><span>S</span></div>
+            <p><strong>25,000+</strong><small>active learners</small></p>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Career learner illustration">
+          <div class="ring ring-large"></div>
+          <div class="ring ring-small"></div>
+          <div class="portrait">
+            <div class="person-head"></div>
+            <div class="person-hair"></div>
+            <div class="person-neck"></div>
+            <div class="person-body"></div>
+          </div>
+          <div class="float-card skills-card"><span class="float-icon">✓</span><p><strong>Skills Unlocked</strong><small>12 new skills</small></p></div>
+          <div class="float-card progress-card"><p><strong>Career Ready</strong><b>85%</b></p><div><span></span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="partners" aria-label="Trusted organizations">
+      <div class="container partner-row">
+        <p>Trusted by leading organizations</p>
+        <span>NEXORA</span><span>ORBIT</span><span>▲ SUMMIT</span><span>⬡ HEXAGON</span>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow"><span></span> About SkillBridge</p>
+          <h2>Turn What You Know into<br><em>Where You Want to Go</em></h2>
+          <p class="section-text">SkillBridge connects learning with opportunity. We help people discover their strengths, gain practical, job-ready skills, and move confidently toward meaningful careers.</p>
+          <div class="about-stats">
+            <div><strong>25K+</strong><span>Active Learners</span></div>
+            <div><strong>120+</strong><span>Expert Courses</span></div>
+            <div><strong>80+</strong><span>Career Partners</span></div>
+          </div>
+        </div>
+        <div class="about-visual">
+          <div class="about-ring"></div>
+          <div class="about-center"><span class="logo"><svg viewBox="0 0 40 40"><path d="M20 4.5c-7.5 0-13.5 6-13.5 13.5C6.5 28 20 36 20 36S33.5 28 33.5 18C33.5 10.5 27.5 4.5 20 4.5Z" fill="currentColor"/><path d="m13.5 19 4 4 8.5-9" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          <div class="about-badge badge-one"><strong>Skill Assessment</strong><span>92% match</span></div>
+          <div class="about-badge badge-two"><strong>Career Mentorship</strong><span>1-on-1 support</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow centered"><span></span> Why SkillBridge</p>
+          <h2>Everything You Need to<br><em>Level Up Your Career</em></h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-icon blue">▥</div><h3>Career Assessment</h3><p>Discover your strengths and find career paths that align with who you are.</p><a href="#courses">Learn more →</a></article>
+          <article class="feature-card featured"><div class="feature-icon coral">▱</div><h3>Expert-Led Courses</h3><p>Build practical, in-demand skills through courses created by industry experts.</p><a href="#courses">Learn more →</a></article>
+          <article class="feature-card"><div class="feature-icon green">♟</div><h3>Mentor Community</h3><p>Get guidance, honest feedback, and support from professionals in your field.</p><a href="#about">Learn more →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how">
+      <div class="container how-grid">
+        <div class="how-visual">
+          <div class="learning-card">
+            <div class="learning-head"><span>S</span><p><strong>UI/UX Design</strong><small>Course progress</small></p></div>
+            <div class="lesson done"><span>✓</span><p><strong>Design Fundamentals</strong><small>Completed</small></p></div>
+            <div class="lesson current"><span>2</span><p><strong>Prototyping Basics</strong><small>In progress · 65%</small></p></div>
+            <div class="lesson"><span>3</span><p><strong>Usability Testing</strong><small>Up next</small></p></div>
+          </div>
+          <div class="certificate">🏆 <p><strong>Certificate earned!</strong><small>Keep it going</small></p></div>
+        </div>
+        <div class="how-copy">
+          <p class="eyebrow"><span></span> How It Works</p>
+          <h2>Your Journey in<br><em>Three Simple Steps</em></h2>
+          <div class="step"><b>01</b><div><h3>Discover Your Path</h3><p>Take our skill assessment and uncover the career paths that fit your strengths.</p></div></div>
+          <div class="step"><b>02</b><div><h3>Build In-demand Skills</h3><p>Follow expert-led courses and complete practical projects that build real confidence.</p></div></div>
+          <div class="step"><b>03</b><div><h3>Get Career Ready</h3><p>Earn credentials, connect with mentors, and launch your next professional chapter.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section careers" id="courses">
+      <div class="container">
+        <div class="career-heading">
+          <div><p class="eyebrow"><span></span> Explore Opportunities</p><h2>Popular Career Paths</h2></div>
+          <a href="#courses">View all careers →</a>
+        </div>
+        <div class="career-grid">
+          <article class="career-card"><div class="career-art code-art">&lt;/&gt;</div><div class="career-info"><div class="career-meta"><span>Technology</span><span>12 courses</span></div><h3>Web Development</h3><p>Build modern websites and applications.</p><b>↗</b></div></article>
+          <article class="career-card"><div class="career-art design-art"><i></i><i></i><i></i></div><div class="career-info"><div class="career-meta"><span>Creative</span><span>8 courses</span></div><h3>UI/UX Design</h3><p>Create thoughtful digital experiences.</p><b>↗</b></div></article>
+          <article class="career-card"><div class="career-art data-art"><i></i><i></i><i></i><i></i></div><div class="career-info"><div class="career-meta"><span>Business</span><span>10 courses</span></div><h3>Data Analytics</h3><p>Turn data into clear business decisions.</p><b>↗</b></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-inner">
+        <div><p class="eyebrow light"><span></span> Start Today</p><h2>Ready to Bridge the Gap?</h2><p>Join thousands of learners building brighter career futures.</p></div>
+        <a class="button white" href="register.html">Get Started Free →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="login">
+    <div class="container footer-grid">
+      <div><a class="brand footer-brand" href="#home"><span class="logo"><svg viewBox="0 0 40 40"><path d="M20 4.5c-7.5 0-13.5 6-13.5 13.5C6.5 28 20 36 20 36S33.5 28 33.5 18C33.5 10.5 27.5 4.5 20 4.5Z" fill="currentColor"/><path d="m13.5 19 4 4 8.5-9" fill="none" stroke="#17243a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Skill<span>Bridge</span></span></a><p>Empowering learners to bridge the gap between potential and opportunity.</p></div>
+      <div class="footer-column"><h3>Explore</h3><a href="#about">About Us</a><a href="#courses">Courses</a><a href="#courses">Career Paths</a><a href="#features">Features</a></div>
+      <div class="footer-column"><h3>Support</h3><a href="#home">Help Center</a><a href="#home">Contact Us</a><a href="#home">Community</a></div>
+      <div class="footer-column"><h3>Stay Connected</h3><p>Get career tips and course updates.</p><form class="subscribe"><input type="email" aria-label="Email address" placeholder="Email address"><button type="submit" aria-label="Subscribe">→</button></form></div>
+    </div>
+    <div class="container footer-bottom"><p>© 2026 SkillBridge. All rights reserved.</p><div><a href="#login">Privacy Policy</a><a href="#login">Terms of Service</a></div></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

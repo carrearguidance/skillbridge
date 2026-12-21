@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Roadmap | SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand sidebar-brand" href="index.html">
+      <span class="logo"><svg viewBox="0 0 40 40"><path d="M20 4.5c-7.5 0-13.5 6-13.5 13.5C6.5 28 20 36 20 36S33.5 28 33.5 18C33.5 10.5 27.5 4.5 20 4.5Z" fill="currentColor"/><path d="m13.5 19 4 4 8.5-9" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Skill<span>Bridge</span></span>
+    </a>
+    <nav class="sidebar-nav" aria-label="Dashboard navigation">
+      <a href="dashboard.html"><span>▦</span>Dashboard</a>
+      <a href="student-profile.html"><span>◎</span>My Profile</a>
+      <a href="#"><span>▣</span>My Courses</a>
+      <a href="career-recommendations.html"><span>⌁</span>Career Paths</a>
+      <a href="#"><span>◫</span>Assessments</a>
+      <a href="resume-analyzer.html"><span>▤</span>Resume Analyzer</a>
+      <a class="active" href="learning-roadmap.html"><span>◇</span>Learning Roadmap</a>
+      <a href="mock-interview.html"><span>◉</span>Mock Interview</a>
+      <a href="#"><span>◷</span>Activities</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="#"><span>⚙</span>Settings</a>
+      <a href="index.html"><span>↪</span>Log out</a>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <button class="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="false">☰</button>
+      <label class="dashboard-search">
+        <span>⌕</span>
+        <input type="search" placeholder="Search roadmap courses" aria-label="Search courses">
+      </label>
+      <div class="header-actions">
+        <button class="notification-button" type="button" aria-label="Notifications">♢<span></span></button>
+        <div class="header-profile">
+          <span class="profile-avatar" id="header-avatar">AS</span>
+          <div><strong id="header-name">Aisha Student</strong><small>Student</small></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="dashboard-content roadmap-content">
+      <section class="welcome-row roadmap-title">
+        <div>
+          <p class="dashboard-date">Front-end Developer</p>
+          <h1>Your Learning Roadmap</h1>
+          <p>Follow your path from fundamentals to career-ready skills.</p>
+        </div>
+        <select class="roadmap-select" aria-label="Select career roadmap">
+          <option>Front-end Developer</option>
+          <option>UI/UX Designer</option>
+          <option>Data Analyst</option>
+        </select>
+      </section>
+
+      <section class="roadmap-progress" aria-label="Overall learning progress">
+        <div class="roadmap-progress-copy">
+          <span>Overall Progress</span>
+          <strong>68%</strong>
+        </div>
+        <div class="roadmap-progress-track"><span></span></div>
+        <p><b>8</b> completed <i></i><b>4</b> in progress <i></i><b>6</b> pending</p>
+      </section>
+
+      <section class="roadmap-layout">
+        <div class="roadmap-timeline">
+          <article class="level-card" data-level="Beginner">
+            <button class="level-heading" type="button" aria-expanded="true">
+              <span class="level-number beginner">1</span>
+              <div><p>Learning level</p><h2>Beginner</h2></div>
+              <b class="level-status">Completed</b>
+              <span class="level-chevron">⌃</span>
+            </button>
+            <div class="level-courses">
+              <div class="roadmap-course completed">
+                <span class="course-state">✓</span>
+                <div class="course-info"><strong>HTML & CSS Foundations</strong><small>4 weeks · 12 lessons</small></div>
+                <div class="course-progress"><b>100%</b><span><i style="width:100%"></i></span></div>
+                <span class="course-badge">Completed</span>
+              </div>
+              <div class="roadmap-course completed">
+                <span class="course-state">✓</span>
+                <div class="course-info"><strong>JavaScript Essentials</strong><small>5 weeks · 16 lessons</small></div>
+                <div class="course-progress"><b>100%</b><span><i style="width:100%"></i></span></div>
+                <span class="course-badge">Completed</span>
+              </div>
+              <div class="roadmap-course completed">
+                <span class="course-state">✓</span>
+                <div class="course-info"><strong>Git & Version Control</strong><small>2 weeks · 8 lessons</small></div>
+                <div class="course-progress"><b>100%</b><span><i style="width:100%"></i></span></div>
+                <span class="course-badge">Completed</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="level-card" data-level="Intermediate">
+            <button class="level-heading" type="button" aria-expanded="true">
+              <span class="level-number intermediate">2</span>
+              <div><p>Learning level</p><h2>Intermediate</h2></div>
+              <b class="level-status in-progress">In Progress</b>
+              <span class="level-chevron">⌃</span>
+            </button>
+            <div class="level-courses">
+              <div class="roadmap-course active">
+                <span class="course-state">▣</span>
+                <div class="course-info"><strong>React Development</strong><small>6 weeks · 20 lessons</small></div>
+                <div class="course-progress"><b>65%</b><span><i style="width:65%"></i></span></div>
+                <button class="course-action" type="button">Continue</button>
+              </div>
+              <div class="roadmap-course pending">
+                <span class="course-state">○</span>
+                <div class="course-info"><strong>TypeScript for Beginners</strong><small>4 weeks · 14 lessons</small></div>
+                <div class="course-progress"><b>0%</b><span><i style="width:0%"></i></span></div>
+                <button class="course-action start" type="button">Start</button>
+              </div>
+              <div class="roadmap-course pending">
+                <span class="course-state">○</span>
+                <div class="course-info"><strong>REST APIs & Testing</strong><small>5 weeks · 15 lessons</small></div>
+                <div class="course-progress"><b>0%</b><span><i style="width:0%"></i></span></div>
+                <button class="course-action start" type="button">Start</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="level-card" data-level="Advanced">
+            <button class="level-heading" type="button" aria-expanded="false">
+              <span class="level-number advanced">3</span>
+              <div><p>Learning level</p><h2>Advanced</h2></div>
+              <b class="level-status pending-status">Locked</b>
+              <span class="level-chevron">⌄</span>
+            </button>
+            <div class="level-courses collapsed">
+              <div class="roadmap-course pending">
+                <span class="course-state">○</span>
+                <div class="course-info"><strong>Next.js Production Apps</strong><small>6 weeks · 18 lessons</small></div>
+                <div class="course-progress"><b>0%</b><span><i style="width:0%"></i></span></div>
+                <button class="course-action start" type="button">Preview</button>
+              </div>
+              <div class="roadmap-course pending">
+                <span class="course-state">○</span>
+                <div class="course-info"><strong>Accessibility & Performance</strong><small>4 weeks · 12 lessons</small></div>
+                <div class="course-progress"><b>0%</b><span><i style="width:0%"></i></span></div>
+                <button class="course-action start" type="button">Preview</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <aside class="roadmap-summary">
+          <article class="panel next-course">
+            <p>Recommended Next</p>
+            <div class="next-course-icon">TS</div>
+            <h2>TypeScript for Beginners</h2>
+            <span>Intermediate · 4 weeks</span>
+            <div class="mini-progress"><span><i style="width:0%"></i></span><b>0%</b></div>
+            <button type="button" id="start-next">Start Course <b>→</b></button>
+          </article>
+
+          <article class="panel level-summary">
+            <h2>Progress by Level</h2>
+            <div class="level-progress beginner-progress"><div><span>Beginner</span><b>100%</b></div><span><i style="width:100%"></i></span></div>
+            <div class="level-progress intermediate-progress"><div><span>Intermediate</span><b>22%</b></div><span><i style="width:22%"></i></span></div>
+            <div class="level-progress advanced-progress"><div><span>Advanced</span><b>0%</b></div><span><i style="width:0%"></i></span></div>
+          </article>
+
+          <article class="panel roadmap-note">
+            <span>💡</span>
+            <div><strong>Stay consistent</strong><p>Complete 2 lessons per week to reach your goal in 12 weeks.</p></div>
+          </article>
+        </aside>
+      </section>
+    </div>
+  </main>
+  <script src="learning-roadmap.js"></script>
+</body>
+</html>

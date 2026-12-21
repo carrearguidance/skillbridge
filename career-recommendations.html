@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Recommendations | SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand sidebar-brand" href="index.html">
+      <span class="logo"><svg viewBox="0 0 40 40"><path d="M20 4.5c-7.5 0-13.5 6-13.5 13.5C6.5 28 20 36 20 36S33.5 28 33.5 18C33.5 10.5 27.5 4.5 20 4.5Z" fill="currentColor"/><path d="m13.5 19 4 4 8.5-9" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Skill<span>Bridge</span></span>
+    </a>
+    <nav class="sidebar-nav" aria-label="Dashboard navigation">
+      <a href="dashboard.html"><span>▦</span>Dashboard</a>
+      <a href="student-profile.html"><span>◎</span>My Profile</a>
+      <a href="#"><span>▣</span>My Courses</a>
+      <a class="active" href="career-recommendations.html"><span>⌁</span>Career Paths</a>
+      <a href="#"><span>◫</span>Assessments</a>
+      <a href="resume-analyzer.html"><span>▤</span>Resume Analyzer</a>
+      <a href="learning-roadmap.html"><span>◇</span>Learning Roadmap</a>
+      <a href="mock-interview.html"><span>◉</span>Mock Interview</a>
+      <a href="#"><span>◷</span>Activities</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="#"><span>⚙</span>Settings</a>
+      <a href="index.html"><span>↪</span>Log out</a>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <button class="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="false">☰</button>
+      <label class="dashboard-search">
+        <span>⌕</span>
+        <input type="search" placeholder="Search career roles" aria-label="Search careers">
+      </label>
+      <div class="header-actions">
+        <button class="notification-button" type="button" aria-label="Notifications">♢<span></span></button>
+        <div class="header-profile">
+          <span class="profile-avatar" id="header-avatar">AS</span>
+          <div><strong id="header-name">Aisha Student</strong><small>Student</small></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="dashboard-content career-page">
+      <section class="welcome-row career-title">
+        <div>
+          <p class="dashboard-date">Personalized for you</p>
+          <h1>Career Recommendations</h1>
+          <p>Explore roles that match your skills and interests.</p>
+        </div>
+        <button class="filter-button" type="button" id="filter-button"><span>≡</span> Filter <b>3</b></button>
+      </section>
+
+      <section class="career-insight" aria-label="Recommendation summary">
+        <div class="insight-icon">⌁</div>
+        <div>
+          <strong>3 strong career matches found</strong>
+          <p>Based on 12 identified skills and your career interests.</p>
+        </div>
+        <a href="resume-analyzer.html">Update resume <span>→</span></a>
+      </section>
+
+      <section class="recommendation-grid" aria-label="Recommended careers">
+        <article class="recommendation-card">
+          <div class="recommendation-top">
+            <span class="role-icon development">‹/›</span>
+            <span class="match-score excellent">92% Match</span>
+          </div>
+          <div class="role-copy">
+            <p>Technology · High demand</p>
+            <h2>Front-end Developer</h2>
+            <p>Build responsive, accessible web experiences using modern design and development tools.</p>
+          </div>
+          <div class="required-skills">
+            <strong>Required skills</strong>
+            <div><span class="owned">HTML</span><span class="owned">CSS</span><span class="owned">JavaScript</span><span class="missing">TypeScript</span><span class="missing">Testing</span></div>
+          </div>
+          <div class="role-actions">
+            <button type="button" class="details-button" data-role="Front-end Developer">Career Details</button>
+            <button type="button" class="roadmap-button" data-role="Front-end Developer">Learning Roadmap →</button>
+          </div>
+        </article>
+
+        <article class="recommendation-card">
+          <div class="recommendation-top">
+            <span class="role-icon design">◉</span>
+            <span class="match-score strong">88% Match</span>
+          </div>
+          <div class="role-copy">
+            <p>Creative · Growing field</p>
+            <h2>UI/UX Designer</h2>
+            <p>Create intuitive digital products by combining user research, visual design, and prototyping.</p>
+          </div>
+          <div class="required-skills">
+            <strong>Required skills</strong>
+            <div><span class="owned">Figma</span><span class="owned">Communication</span><span class="missing">User Research</span><span class="missing">Wireframing</span></div>
+          </div>
+          <div class="role-actions">
+            <button type="button" class="details-button" data-role="UI/UX Designer">Career Details</button>
+            <button type="button" class="roadmap-button" data-role="UI/UX Designer">Learning Roadmap →</button>
+          </div>
+        </article>
+
+        <article class="recommendation-card">
+          <div class="recommendation-top">
+            <span class="role-icon analytics">▥</span>
+            <span class="match-score good">84% Match</span>
+          </div>
+          <div class="role-copy">
+            <p>Business · High demand</p>
+            <h2>Data Analyst</h2>
+            <p>Turn complex datasets into clear insights that guide practical business decisions.</p>
+          </div>
+          <div class="required-skills">
+            <strong>Required skills</strong>
+            <div><span class="owned">Problem Solving</span><span class="missing">SQL</span><span class="missing">Excel</span><span class="missing">Tableau</span></div>
+          </div>
+          <div class="role-actions">
+            <button type="button" class="details-button" data-role="Data Analyst">Career Details</button>
+            <button type="button" class="roadmap-button" data-role="Data Analyst">Learning Roadmap →</button>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <div class="career-modal" id="career-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button class="modal-close" type="button" id="modal-close" aria-label="Close">×</button>
+      <p class="dashboard-date">Career Details</p>
+      <h2 id="modal-title">Career Role</h2>
+      <p id="modal-description"></p>
+      <div class="modal-roadmap" id="modal-roadmap"></div>
+      <button class="roadmap-modal-button" type="button" id="roadmap-modal-button">View Learning Roadmap →</button>
+    </div>
+  </div>
+
+  <script src="career-recommendations.js"></script>
+</body>
+</html>

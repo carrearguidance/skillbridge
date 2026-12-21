@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand sidebar-brand" href="index.html" aria-label="SkillBridge home">
+      <span class="logo"><svg viewBox="0 0 40 40"><path d="M20 4.5c-7.5 0-13.5 6-13.5 13.5C6.5 28 20 36 20 36S33.5 28 33.5 18C33.5 10.5 27.5 4.5 20 4.5Z" fill="currentColor"/><path d="m13.5 19 4 4 8.5-9" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Skill<span>Bridge</span></span>
+    </a>
+
+    <nav class="sidebar-nav" aria-label="Dashboard navigation">
+      <a class="active" href="#"><span>▦</span>Dashboard</a>
+      <a href="student-profile.html"><span>◎</span>My Profile</a>
+      <a href="#"><span>▣</span>My Courses</a>
+      <a href="career-recommendations.html"><span>⌁</span>Career Paths</a>
+      <a href="learning-roadmap.html"><span>◇</span>Learning Roadmap</a>
+      <a href="mock-interview.html"><span>◉</span>Mock Interview</a>
+      <a href="#"><span>◫</span>Assessments</a>
+      <a href="resume-analyzer.html"><span>▤</span>Resume Analyzer</a>
+      <a href="#"><span>◷</span>Activities</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="#"><span>⚙</span>Settings</a>
+      <a href="index.html"><span>↪</span>Log out</a>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <button class="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="false">☰</button>
+      <label class="dashboard-search">
+        <span>⌕</span>
+        <input type="search" placeholder="Search courses or careers" aria-label="Search">
+      </label>
+      <div class="header-actions">
+        <button class="notification-button" type="button" aria-label="Notifications">♢<span></span></button>
+        <div class="header-profile">
+          <span class="profile-avatar" id="header-avatar">AS</span>
+          <div><strong id="header-name">Aisha Student</strong><small>Student</small></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="dashboard-content">
+      <section class="welcome-row">
+        <div>
+          <p class="dashboard-date">Monday, 21 December</p>
+          <h1>Welcome back, <span id="welcome-name">Aisha</span>! <b>👋</b></h1>
+          <p>Here's what's happening with your learning journey.</p>
+        </div>
+        <a class="continue-button" href="#recent">Continue Learning <span>→</span></a>
+      </section>
+
+      <section class="metric-grid" aria-label="Learning summary">
+        <article class="metric-card">
+          <div class="metric-icon purple">◎</div>
+          <div><small>Skills Identified</small><strong>12</strong><span class="metric-trend">+3 this month</span></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-icon green">✓</div>
+          <div><small>Completed Courses</small><strong>8</strong><span class="metric-trend">2 in progress</span></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-icon coral">◷</div>
+          <div><small>Learning Progress</small><strong>68%</strong><span class="metric-trend">+12% overall</span></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-icon blue">⌁</div>
+          <div><small>Career Matches</small><strong>5</strong><span class="metric-trend">3 strong matches</span></div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel progress-panel">
+          <div class="panel-heading">
+            <div><p>Learning Overview</p><h2>Weekly Progress</h2></div>
+            <select aria-label="Progress period"><option>Last 7 days</option><option>Last month</option></select>
+          </div>
+          <div class="chart-wrap">
+            <div class="chart-y"><span>10h</span><span>8h</span><span>6h</span><span>4h</span><span>2h</span><span>0h</span></div>
+            <div class="bar-chart" aria-label="Weekly learning hours">
+              <div class="bar-group"><div class="bar" style="height:42%"></div><span>Mon</span></div>
+              <div class="bar-group"><div class="bar" style="height:58%"></div><span>Tue</span></div>
+              <div class="bar-group"><div class="bar" style="height:50%"></div><span>Wed</span></div>
+              <div class="bar-group"><div class="bar" style="height:78%"></div><span>Thu</span></div>
+              <div class="bar-group active"><div class="bar" style="height:92%"><b>9h</b></div><span>Fri</span></div>
+              <div class="bar-group"><div class="bar" style="height:64%"></div><span>Sat</span></div>
+              <div class="bar-group"><div class="bar" style="height:34%"></div><span>Sun</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel profile-panel">
+          <div class="profile-cover"></div>
+          <div class="profile-details">
+            <span class="profile-avatar large" id="profile-avatar">AS</span>
+            <h2 id="profile-name">Aisha Student</h2>
+            <p>Computer Science Student</p>
+            <div class="profile-meta"><span><b>12</b><small>Skills</small></span><span><b>8</b><small>Courses</small></span><span><b>68%</b><small>Progress</small></span></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid lower-grid">
+        <article class="panel careers-panel">
+          <div class="panel-heading"><div><p>Based on your skills</p><h2>Recommended Careers</h2></div><a href="index.html#courses">View all →</a></div>
+          <div class="career-list">
+            <a class="career-match" href="index.html#courses"><span class="career-symbol code">‹/›</span><div><strong>Front-end Developer</strong><small>Design · Development</small></div><b>92% match</b></a>
+            <a class="career-match" href="index.html#courses"><span class="career-symbol design">◉</span><div><strong>UI/UX Designer</strong><small>Creative · Research</small></div><b>88% match</b></a>
+            <a class="career-match" href="index.html#courses"><span class="career-symbol data">▥</span><div><strong>Data Analyst</strong><small>Business · Analytics</small></div><b>84% match</b></a>
+          </div>
+        </article>
+
+        <article class="panel activity-panel" id="recent">
+          <div class="panel-heading"><div><p>Latest updates</p><h2>Recent Activities</h2></div></div>
+          <div class="activity-list">
+            <div class="activity-item"><span class="activity-icon completed">✓</span><div><strong>Course completed</strong><p>Design Fundamentals</p><small>Today, 10:30 AM</small></div></div>
+            <div class="activity-item"><span class="activity-icon skill">◎</span><div><strong>New skill identified</strong><p>Prototyping</p><small>Yesterday</small></div></div>
+            <div class="activity-item"><span class="activity-icon course">▣</span><div><strong>Started a course</strong><p>Usability Testing</p><small>18 Dec 2026</small></div></div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile | SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand sidebar-brand" href="index.html">
+      <span class="logo"><svg viewBox="0 0 40 40"><path d="M20 4.5c-7.5 0-13.5 6-13.5 13.5C6.5 28 20 36 20 36S33.5 28 33.5 18C33.5 10.5 27.5 4.5 20 4.5Z" fill="currentColor"/><path d="m13.5 19 4 4 8.5-9" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Skill<span>Bridge</span></span>
+    </a>
+    <nav class="sidebar-nav" aria-label="Dashboard navigation">
+      <a href="dashboard.html"><span>▦</span>Dashboard</a>
+      <a class="active" href="student-profile.html"><span>◎</span>My Profile</a>
+      <a href="#"><span>▣</span>My Courses</a>
+      <a href="career-recommendations.html"><span>⌁</span>Career Paths</a>
+      <a href="#"><span>◫</span>Assessments</a>
+      <a href="resume-analyzer.html"><span>▤</span>Resume Analyzer</a>
+      <a href="learning-roadmap.html"><span>◇</span>Learning Roadmap</a>
+      <a href="mock-interview.html"><span>◉</span>Mock Interview</a>
+      <a href="#"><span>◷</span>Activities</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="#"><span>⚙</span>Settings</a>
+      <a href="index.html"><span>↪</span>Log out</a>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <button class="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="false">☰</button>
+      <label class="dashboard-search">
+        <span>⌕</span>
+        <input type="search" placeholder="Search your profile" aria-label="Search">
+      </label>
+      <div class="header-actions">
+        <button class="notification-button" type="button" aria-label="Notifications">♢<span></span></button>
+        <div class="header-profile">
+          <span class="profile-avatar" id="header-avatar">AS</span>
+          <div><strong id="header-name">Aisha Student</strong><small>Student</small></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="dashboard-content profile-page">
+      <section class="welcome-row profile-title">
+        <div>
+          <p class="dashboard-date">Account</p>
+          <h1>My Profile</h1>
+          <p>Manage your personal and learning information.</p>
+        </div>
+        <button class="edit-profile-button" type="button" id="edit-profile">✎ Edit Profile</button>
+      </section>
+
+      <section class="profile-layout">
+        <article class="panel identity-card">
+          <div class="identity-cover"></div>
+          <div class="identity-content">
+            <div class="identity-photo-wrap">
+              <div class="identity-photo" id="profile-photo">AS</div>
+              <label class="photo-upload" for="photo-input" title="Upload profile image">⌕</label>
+              <input id="photo-input" type="file" accept="image/*">
+            </div>
+            <h2 id="profile-name">Aisha Student</h2>
+            <p id="profile-role">Computer Science Student</p>
+            <div class="identity-stats">
+              <div><strong>12</strong><span>Skills</span></div>
+              <div><strong>8</strong><span>Courses</span></div>
+              <div><strong>68%</strong><span>Progress</span></div>
+            </div>
+          </div>
+          <div class="profile-completion">
+            <div><span>Profile completion</span><b>85%</b></div>
+            <span class="completion-track"><i></i></span>
+          </div>
+        </article>
+
+        <article class="panel profile-information">
+          <div class="panel-heading">
+            <div><p>Personal details</p><h2>Student Information</h2></div>
+            <span class="verified-badge">✓ Verified</span>
+          </div>
+
+          <form id="profile-form">
+            <div class="profile-form-grid">
+              <div class="profile-field">
+                <label for="full-name">Student name</label>
+                <input id="full-name" name="fullName" type="text" value="Aisha Student" disabled>
+              </div>
+              <div class="profile-field">
+                <label for="profile-email">Email address</label>
+                <input id="profile-email" name="email" type="email" value="aisha.student@example.com" disabled>
+              </div>
+              <div class="profile-field">
+                <label for="education-level">Education</label>
+                <select id="education-level" name="education" disabled>
+                  <option selected>Bachelor's Degree</option>
+                  <option>High School</option>
+                  <option>Diploma</option>
+                  <option>Master's Degree</option>
+                </select>
+              </div>
+              <div class="profile-field">
+                <label for="institution">Institution</label>
+                <input id="institution" name="institution" type="text" value="SkillBridge University" disabled>
+              </div>
+            </div>
+
+            <div class="profile-field full-field">
+              <label>Skills</label>
+              <div class="profile-skill-list" id="profile-skills">
+                <span>HTML <button type="button" aria-label="Remove HTML">×</button></span>
+                <span>CSS <button type="button" aria-label="Remove CSS">×</button></span>
+                <span>JavaScript <button type="button" aria-label="Remove JavaScript">×</button></span>
+                <span>Figma <button type="button" aria-label="Remove Figma">×</button></span>
+                <span>Communication <button type="button" aria-label="Remove Communication">×</button></span>
+                <button class="add-skill-button" type="button" id="add-skill" disabled>+ Add skill</button>
+              </div>
+            </div>
+
+            <div class="profile-field full-field">
+              <label>Career interests</label>
+              <div class="interest-list" id="career-interests">
+                <button type="button" class="interest-chip active" disabled>Front-end Development</button>
+                <button type="button" class="interest-chip active" disabled>UI/UX Design</button>
+                <button type="button" class="interest-chip" disabled>Data Analytics</button>
+                <button type="button" class="interest-chip" disabled>Product Management</button>
+              </div>
+            </div>
+
+            <div class="profile-form-actions" id="profile-form-actions">
+              <button type="button" class="cancel-profile" id="cancel-profile">Cancel</button>
+              <button type="submit" class="save-profile">Save Changes</button>
+            </div>
+          </form>
+        </article>
+      </section>
+    </div>
+  </main>
+  <script src="student-profile.js"></script>
+</body>
+</html>

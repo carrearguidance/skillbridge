@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Mock Interview | SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand sidebar-brand" href="index.html">
+      <span class="logo"><svg viewBox="0 0 40 40"><path d="M20 4.5c-7.5 0-13.5 6.0-13.5 13.5C6.5 28 20 36 20 36S33.5 28 33.5 18C33.5 10.5 27.5 4.5 20 4.5Z" fill="currentColor"/><path d="m13.5 19 4 4 8.5-9" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Skill<span>Bridge</span></span>
+    </a>
+    <nav class="sidebar-nav" aria-label="Dashboard navigation">
+      <a href="dashboard.html"><span>▦</span>Dashboard</a>
+      <a href="student-profile.html"><span>◎</span>My Profile</a>
+      <a href="#"><span>▣</span>My Courses</a>
+      <a href="career-recommendations.html"><span>⌁</span>Career Paths</a>
+      <a href="#"><span>◫</span>Assessments</a>
+      <a href="resume-analyzer.html"><span>▤</span>Resume Analyzer</a>
+      <a href="learning-roadmap.html"><span>◇</span>Learning Roadmap</a>
+      <a class="active" href="mock-interview.html"><span>◉</span>Mock Interview</a>
+      <a href="#"><span>◷</span>Activities</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="#"><span>⚙</span>Settings</a>
+      <a href="index.html"><span>↪</span>Log out</a>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <button class="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="false">☰</button>
+      <label class="dashboard-search">
+        <span>⌕</span>
+        <input type="search" placeholder="Search interview topics" aria-label="Search">
+      </label>
+      <div class="header-actions">
+        <button class="notification-button" type="button" aria-label="Notifications">♢<span></span></button>
+        <div class="header-profile">
+          <span class="profile-avatar" id="header-avatar">AS</span>
+          <div><strong id="header-name">Aisha Student</strong><small>Student</small></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="dashboard-content interview-content">
+      <section class="welcome-row interview-title">
+        <div>
+          <p class="dashboard-date">Practice & preparation</p>
+          <h1>AI Mock Interview</h1>
+          <p>Practice interview questions and receive instant sample feedback.</p>
+        </div>
+        <button class="new-interview-button" type="button" id="new-interview">↻ New Interview</button>
+      </section>
+
+      <section class="interview-layout">
+        <aside class="panel interview-settings">
+          <div class="panel-heading"><div><p>Interview setup</p><h2>Configure Session</h2></div></div>
+          <div class="setting-field">
+            <label for="job-role">Job role</label>
+            <select id="job-role">
+              <option value="frontend">Front-end Developer</option>
+              <option value="designer">UI/UX Designer</option>
+              <option value="analyst">Data Analyst</option>
+            </select>
+          </div>
+          <div class="setting-field">
+            <label>Difficulty</label>
+            <div class="difficulty-options" role="radiogroup" aria-label="Interview difficulty">
+              <button type="button" class="difficulty-option active" data-difficulty="beginner">Beginner</button>
+              <button type="button" class="difficulty-option" data-difficulty="intermediate">Intermediate</button>
+              <button type="button" class="difficulty-option" data-difficulty="advanced">Advanced</button>
+            </div>
+          </div>
+          <div class="session-info">
+            <span>Session details</span>
+            <div><small>Questions</small><strong id="question-count">5</strong></div>
+            <div><small>Estimated time</small><strong>15 min</strong></div>
+          </div>
+          <button class="start-session-button" type="button" id="start-session">Start Interview <span>→</span></button>
+        </aside>
+
+        <section class="interview-main" id="interview-main">
+          <article class="panel question-panel">
+            <div class="question-progress">
+              <div><span id="question-status">Question 1 of 5</span><b id="difficulty-label">Beginner</b></div>
+              <div class="question-dots" id="question-dots">
+                <span class="active"></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="interviewer-row">
+              <span class="ai-avatar">AI</span>
+              <div><strong>SkillBridge Interviewer</strong><small>Asking now</small></div>
+            </div>
+            <h2 id="question-text">Tell us about yourself and your interest in front-end development.</h2>
+          </article>
+
+          <article class="panel answer-panel">
+            <div class="answer-heading">
+              <label for="answer-input">Your answer</label>
+              <span id="word-count">0 words</span>
+            </div>
+            <textarea id="answer-input" placeholder="Type your answer here. Use the STAR method where relevant..." rows="8"></textarea>
+            <div class="answer-actions">
+              <span id="answer-tip">Tip: Explain your experience with a clear example.</span>
+              <button type="button" id="submit-answer">Submit Answer <span>→</span></button>
+            </div>
+          </article>
+
+          <article class="panel feedback-panel" id="feedback-panel" aria-live="polite">
+            <div class="feedback-heading">
+              <div><p>AI feedback</p><h2>Response Review</h2></div>
+              <div class="feedback-score" id="feedback-score"><strong>82</strong><small>/100</small></div>
+            </div>
+            <div class="feedback-grid">
+              <div class="feedback-strength">
+                <strong>Strengths</strong>
+                <ul id="feedback-strengths">
+                  <li>Clear structure and relevant experience</li>
+                  <li>Good connection to the role</li>
+                </ul>
+              </div>
+              <div class="feedback-improve">
+                <strong>Improve</strong>
+                <ul id="feedback-improvements">
+                  <li>Add a measurable result or project outcome</li>
+                  <li>Keep the introduction under two minutes</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </section>
+      </section>
+    </div>
+  </main>
+  <script src="mock-interview.js"></script>
+</body>
+</html>

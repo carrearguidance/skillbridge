@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Your Account | SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-page">
+  <header class="auth-header">
+    <a class="brand" href="index.html" aria-label="SkillBridge home">
+      <span class="logo"><svg viewBox="0 0 40 40"><path d="M20 4.5c-7.5 0-13.5 6-13.5 13.5C6.5 28 20 36 20 36S33.5 28 33.5 18C33.5 10.5 27.5 4.5 20 4.5Z" fill="currentColor"/><path d="m13.5 19 4 4 8.5-9" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Skill<span>Bridge</span></span>
+    </a>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-visual" aria-label="SkillBridge learner community">
+      <div class="auth-orbit orbit-a"></div>
+      <div class="auth-orbit orbit-b"></div>
+      <div class="auth-copy">
+        <p class="eyebrow light"><span></span> Start your journey</p>
+        <h1>Build skills.<br><em>Shape your future.</em></h1>
+        <p>Join a community of learners building confidence and career-ready skills.</p>
+      </div>
+      <div class="auth-progress-card">
+        <div class="auth-progress-icon">✓</div>
+        <div><strong>Learning journey</strong><small>Personalized for you</small></div>
+        <b>85%</b>
+      </div>
+    </section>
+
+    <section class="auth-form-side">
+      <div class="registration-card">
+        <div class="registration-heading">
+          <p class="eyebrow"><span></span> Create account</p>
+          <h2>Join SkillBridge</h2>
+          <p>Enter your details to start learning.</p>
+        </div>
+
+        <form id="registration-form" novalidate>
+          <div class="form-field">
+            <label for="student-name">Student name</label>
+            <input id="student-name" name="studentName" type="text" placeholder="Enter your full name" autocomplete="name" required>
+            <small class="field-error"></small>
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            <small class="field-error"></small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" placeholder="Create password" autocomplete="new-password" minlength="8" required>
+              <small class="field-error"></small>
+            </div>
+            <div class="form-field">
+              <label for="confirm-password">Confirm password</label>
+              <input id="confirm-password" name="confirmPassword" type="password" placeholder="Repeat password" autocomplete="new-password" required>
+              <small class="field-error"></small>
+            </div>
+          </div>
+
+          <fieldset class="education-section">
+            <legend>Education details</legend>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="education-level">Education level</label>
+                <select id="education-level" name="educationLevel" required>
+                  <option value="">Select level</option>
+                  <option>High School</option>
+                  <option>Diploma</option>
+                  <option>Bachelor's Degree</option>
+                  <option>Master's Degree</option>
+                  <option>Doctorate</option>
+                  <option>Other</option>
+                </select>
+                <small class="field-error"></small>
+              </div>
+              <div class="form-field">
+                <label for="field-study">Field of study</label>
+                <input id="field-study" name="fieldOfStudy" type="text" placeholder="e.g. Computer Science" required>
+                <small class="field-error"></small>
+              </div>
+            </div>
+          </fieldset>
+
+          <button class="register-button" type="submit">Register <span>→</span></button>
+          <p class="login-prompt">Already have an account? <a href="index.html#login">Login</a></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+</body>
+</html>
