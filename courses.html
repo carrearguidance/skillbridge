@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses | SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand sidebar-brand" href="index.html" aria-label="SkillBridge home">
+      <span class="logo"><svg viewBox="0 0 40 40"><path d="M20 4.5c-7.5 0-13.5 6-13.5 13.5C6.5 28 20 36 20 36S33.5 28 33.5 18C33.5 10.5 27.5 4.5 20 4.5Z" fill="currentColor"/><path d="m13.5 19 4 4 8.5-9" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Skill<span>Bridge</span></span>
+    </a>
+    <nav class="sidebar-nav" aria-label="Dashboard navigation">
+      <a href="dashboard.html"><span>▦</span>Dashboard</a>
+      <a href="student-profile.html"><span>◎</span>My Profile</a>
+      <a class="active" href="courses.html"><span>▣</span>My Courses</a>
+      <a href="career-recommendations.html"><span>⌁</span>Career Paths</a>
+      <a href="learning-roadmap.html"><span>◇</span>Learning Roadmap</a>
+      <a href="mock-interview.html"><span>◉</span>Mock Interview</a>
+      <a href="assessments.html"><span>◫</span>Assessments</a>
+      <a href="resume-analyzer.html"><span>▤</span>Resume Analyzer</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <form method="post" action="/api/logout"><button type="submit"><span>↪</span>Log out</button></form>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <button class="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="false">☰</button>
+      <div></div>
+      <div class="header-profile">
+        <span class="profile-avatar" id="header-avatar">S</span>
+        <div><strong id="header-name">Student</strong><small id="header-role">Student</small></div>
+      </div>
+    </header>
+
+    <div class="dashboard-content course-page">
+      <section class="welcome-row">
+        <div>
+          <p class="dashboard-date">Learning catalog</p>
+          <h1>Courses</h1>
+          <p>Explore courses and find your next learning goal.</p>
+        </div>
+      </section>
+      <p class="course-page-status" id="course-page-status" role="status" aria-live="polite"></p>
+
+      <section id="admin-management" class="panel course-admin-panel" hidden>
+        <div class="panel-heading">
+          <div><p>Administrator tools</p><h2>Manage Courses</h2></div>
+        </div>
+        <form id="course-form" class="course-admin-form">
+          <h3 id="course-form-heading">Add a course</h3>
+          <label>Course title<input name="title" type="text" maxlength="180" required></label>
+          <label>Description<textarea name="description" rows="3" maxlength="10000" required></textarea></label>
+          <label>Field of study<input name="fieldOfStudy" type="text" maxlength="150" required></label>
+          <label>Skills covered<input name="skills" type="text" maxlength="2400" placeholder="Python, problem solving" required></label>
+          <div class="course-form-actions">
+            <button class="button primary" type="submit" id="course-submit">Add course</button>
+            <button class="button secondary" type="button" id="course-cancel" hidden>Cancel edit</button>
+          </div>
+        </form>
+
+        <form id="enrollment-form" class="course-admin-form enrollment-form">
+          <h3>Enroll a student</h3>
+          <label>Student email<input name="email" type="email" maxlength="254" required></label>
+          <label>Course<select name="courseId" required><option value="">Select a course</option></select></label>
+          <div class="course-form-actions">
+            <button class="button primary" type="submit">Enroll student</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="course-catalog" aria-label="Course catalog">
+        <div id="course-list" class="course-catalog-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="course-details-dialog" class="course-details-dialog">
+    <form method="dialog"><button class="course-dialog-close" aria-label="Close course details">×</button></form>
+    <p class="eyebrow"><span></span> Course details</p>
+    <h2 id="course-details-title"></h2>
+    <p id="course-details-field" class="course-details-field"></p>
+    <p id="course-details-skills" class="course-details-skills"></p>
+    <p id="course-details-description"></p>
+    <div class="course-lesson-heading">
+      <h3>Lessons</h3>
+      <span id="course-progress"></span>
+    </div>
+    <p id="course-lesson-status" class="course-lesson-status"></p>
+    <div id="course-lesson-list" class="course-lesson-list"></div>
+    <form id="lesson-form" class="course-admin-form" hidden>
+      <h3>Add a lesson</h3>
+      <label>Lesson title<input name="title" type="text" maxlength="180" required></label>
+      <div class="course-form-actions">
+        <button class="button primary" type="submit">Add lesson</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="courses.js"></script>
+</body>
+</html>

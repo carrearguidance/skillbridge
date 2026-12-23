@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand sidebar-brand" href="index.html" aria-label="SkillBridge home">
+      <span class="logo"><svg viewBox="0 0 40 40"><path d="M20 4.5c-7.5 0-13.5 6-13.5 13.5C6.5 28 20 36 20 36S33.5 28 33.5 18C33.5 10.5 27.5 4.5 20 4.5Z" fill="currentColor"/><path d="m13.5 19 4 4 8.5-9" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Skill<span>Bridge</span></span>
+    </a>
+    <nav class="sidebar-nav" aria-label="Admin navigation">
+      <a class="active" href="admin-dashboard.html"><span>▦</span>Admin Dashboard</a>
+      <a href="#students"><span>◎</span>Students</a>
+      <a href="courses.html"><span>▣</span>Courses</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <form method="post" action="/api/logout"><button type="submit"><span>↪</span>Log out</button></form>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <button class="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="false">☰</button>
+      <div></div>
+      <div class="header-profile">
+        <span class="profile-avatar">A</span>
+        <div><strong>Administrator</strong><small>Admin</small></div>
+      </div>
+    </header>
+
+    <div class="dashboard-content admin-page">
+      <section class="welcome-row">
+        <div>
+          <p class="dashboard-date">SkillBridge overview</p>
+          <h1>Admin Dashboard</h1>
+          <p>Monitor student enrollment and learning progress.</p>
+        </div>
+      </section>
+      <p class="admin-status" id="admin-status" role="status" aria-live="polite"></p>
+
+      <section class="metric-grid" aria-label="Platform totals">
+        <article class="metric-card"><div class="metric-icon purple">◎</div><div><small>Total Students</small><strong id="admin-student-count">—</strong></div></article>
+        <article class="metric-card"><div class="metric-icon green">▣</div><div><small>Total Courses</small><strong id="admin-course-count">—</strong></div></article>
+        <article class="metric-card"><div class="metric-icon coral">↗</div><div><small>Total Enrollments</small><strong id="admin-enrollment-count">—</strong></div></article>
+        <article class="metric-card"><div class="metric-icon blue">◫</div><div><small>Progress Records</small><strong id="admin-progress-count">—</strong></div></article>
+      </section>
+
+      <section class="panel admin-table-panel" id="students">
+        <div class="panel-heading">
+          <div><p>Read-only directory</p><h2>Students</h2></div>
+          <form id="student-search-form" class="admin-search-form">
+            <label for="student-search">Search name or email</label>
+            <input id="student-search" name="q" type="search" maxlength="120">
+            <button type="submit">Search</button>
+          </form>
+        </div>
+        <div class="admin-table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Education</th><th>Field</th><th>Joined</th></tr></thead>
+            <tbody id="student-table-body"></tbody>
+          </table>
+        </div>
+        <div class="admin-pagination">
+          <span id="student-page-label"></span>
+          <div><button type="button" id="student-page-prev">Previous</button><button type="button" id="student-page-next">Next</button></div>
+        </div>
+      </section>
+
+      <section class="panel admin-table-panel admin-progress-panel">
+        <div class="panel-heading"><div><p>Course activity and assessment outcomes</p><h2>Student Learning Progress</h2></div></div>
+        <div class="admin-table-wrap">
+          <table>
+            <thead><tr><th>Student</th><th>Email</th><th>Course</th><th>Status</th><th>Progress</th><th>Assessment avg.</th></tr></thead>
+            <tbody id="progress-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="admin-dashboard.js"></script>
+</body>
+</html>

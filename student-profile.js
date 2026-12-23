@@ -16,6 +16,75 @@ if (storedName) {
   document.querySelector("#full-name").value = storedName;
 }
 
+const loadProfile = async () => {
+  try {
+    let response = await fetch("/api/profile", {
+      headers: { Accept: "application/json" }
+    });
+    let result = await response.json();
+
+    if (response.status === 404) {
+      response = await fetch("/api/dashboard", {
+        headers: { Accept: "application/json" }
+      });
+      result = await response.json();
+    } else if (response.ok && result.student && !result.summary) {
+      const profileStudent = result.student;
+      response = await fetch("/api/dashboard", {
+        headers: { Accept: "application/json" }
+      });
+      const dashboard = await response.json();
+      if (response.ok && dashboard.student) {
+        result = {
+          ...dashboard,
+          student: { ...dashboard.student, ...profileStudent }
+        };
+      }
+    }
+
+    if (response.status === 401) {
+      window.location.href = "/login.html";
+      return;
+    }
+    if (!response.ok) {
+      throw new Error(result.error || "Profile data could not be loaded.");
+    }
+
+    const { student, summary, skill_profile, enrolled_courses, completed_courses } = result;
+    const name = student.name || "";
+    const initials = name
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((part) => part[0] || "")
+      .join("")
+      .toUpperCase();
+
+    document.querySelector("#header-name").textContent = name;
+    document.querySelector("#header-avatar").textContent = initials;
+    document.querySelector("#profile-name").textContent = name;
+    document.querySelector("#profile-photo").textContent = initials;
+    document.querySelector("#profile-role").textContent = `${student.field_of_study} Student`;
+    document.querySelector("#full-name").value = name;
+    document.querySelector("#profile-email").value = student.email || "";
+    document.querySelector("#education-level").value = student.education_level || "";
+
+    document.querySelector(".identity-stats").children[0].querySelector("strong").textContent =
+      skill_profile.length;
+    document.querySelector(".identity-stats").children[1].querySelector("strong").textContent =
+      summary.enrolled_course_count + summary.completed_course_count;
+    document.querySelector(".identity-stats").children[2].querySelector("strong").textContent =
+      `${Math.round(summary.overall_progress)}%`;
+
+    localStorage.setItem("skillbridgeStudentName", name);
+  } catch (error) {
+    document.querySelector("#profile-role").textContent =
+      error.message || "Profile data could not be loaded.";
+  }
+};
+
+loadProfile();
+
 const profileForm = document.querySelector("#profile-form");
 const editButton = document.querySelector("#edit-profile");
 const cancelButton = document.querySelector("#cancel-profile");

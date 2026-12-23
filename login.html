@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-page">
+  <header class="auth-header">
+    <a class="brand" href="index.html" aria-label="SkillBridge home">
+      <span class="logo"><svg viewBox="0 0 40 40"><path d="M20 4.5c-7.5 0-13.5 6-13.5 13.5C6.5 28 20 36 20 36S33.5 28 33.5 18C33.5 10.5 27.5 4.5 20 4.5Z" fill="currentColor"/><path d="m13.5 19 4 4 8.5-9" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Skill<span>Bridge</span></span>
+    </a>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-visual" aria-label="SkillBridge learner community">
+      <div class="auth-orbit orbit-a"></div>
+      <div class="auth-orbit orbit-b"></div>
+      <div class="auth-copy">
+        <p class="eyebrow light"><span></span> Welcome back</p>
+        <h1>Keep building.<br><em>Your future awaits.</em></h1>
+        <p>Pick up where you left off and keep moving toward your goals.</p>
+      </div>
+      <div class="auth-progress-card">
+        <div class="auth-progress-icon">✓</div>
+        <div><strong>Your next step</strong><small>Continue learning</small></div>
+        <b>→</b>
+      </div>
+    </section>
+
+    <section class="auth-form-side">
+      <div class="registration-card">
+        <div class="registration-heading">
+          <p class="eyebrow"><span></span> Student login</p>
+          <h2>Welcome back</h2>
+          <p>Sign in to continue your learning journey.</p>
+        </div>
+        <form id="login-form" novalidate>
+          <div class="form-field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            <small class="field-error"></small>
+          </div>
+          <div class="form-field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <small class="field-error"></small>
+          </div>
+          <p id="login-status" class="registration-status" role="status" aria-live="polite"></p>
+          <button class="register-button" type="submit">Login <span>→</span></button>
+          <p class="login-prompt">New to SkillBridge? <a href="register.html">Create an account</a></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script src="login.js"></script>
+</body>
+</html>

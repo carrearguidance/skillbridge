@@ -1,0 +1,22 @@
+SkillBridge/
+│
+├── backend/
+│   ├── __init__.py
+│   └── app.py
+│
+├── templates/
+│   ├── index.html
+│   ├── login.html
+│   ├── register.html
+│   ├── dashboard.html
+│   ├── courses.html
+│   └── jobs.html
+│
+├── static/
+│   ├── css/
+│   │   └── style.css
+│   │
+│   └── js/
+│       └── script.js
+│
+└── requirements.txt

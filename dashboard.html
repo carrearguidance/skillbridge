@@ -19,18 +19,19 @@
     <nav class="sidebar-nav" aria-label="Dashboard navigation">
       <a class="active" href="#"><span>▦</span>Dashboard</a>
       <a href="student-profile.html"><span>◎</span>My Profile</a>
-      <a href="#"><span>▣</span>My Courses</a>
+      <a href="courses.html"><span>▣</span>My Courses</a>
+      <a id="admin-dashboard-link" href="admin-dashboard.html" hidden><span>⌘</span>Admin Dashboard</a>
       <a href="career-recommendations.html"><span>⌁</span>Career Paths</a>
       <a href="learning-roadmap.html"><span>◇</span>Learning Roadmap</a>
       <a href="mock-interview.html"><span>◉</span>Mock Interview</a>
-      <a href="#"><span>◫</span>Assessments</a>
+      <a href="assessments.html"><span>◫</span>Assessments</a>
       <a href="resume-analyzer.html"><span>▤</span>Resume Analyzer</a>
       <a href="#"><span>◷</span>Activities</a>
     </nav>
 
     <div class="sidebar-bottom">
       <a href="#"><span>⚙</span>Settings</a>
-      <a href="index.html"><span>↪</span>Log out</a>
+      <form method="post" action="/api/logout"><button type="submit"><span>↪</span>Log out</button></form>
     </div>
   </aside>
 
@@ -44,8 +45,8 @@
       <div class="header-actions">
         <button class="notification-button" type="button" aria-label="Notifications">♢<span></span></button>
         <div class="header-profile">
-          <span class="profile-avatar" id="header-avatar">AS</span>
-          <div><strong id="header-name">Aisha Student</strong><small>Student</small></div>
+          <span class="profile-avatar" id="header-avatar">S</span>
+          <div><strong id="header-name">Student</strong><small id="header-role">Student</small></div>
         </div>
       </div>
     </header>
@@ -53,80 +54,74 @@
     <div class="dashboard-content">
       <section class="welcome-row">
         <div>
-          <p class="dashboard-date">Monday, 21 December</p>
-          <h1>Welcome back, <span id="welcome-name">Aisha</span>! <b>👋</b></h1>
+          <p class="dashboard-date" id="dashboard-date"></p>
+          <h1>Welcome back, <span id="welcome-name">Student</span>! <b>👋</b></h1>
           <p>Here's what's happening with your learning journey.</p>
         </div>
-        <a class="continue-button" href="#recent">Continue Learning <span>→</span></a>
+        <a class="continue-button" href="#enrolled-courses">Continue Learning <span>→</span></a>
       </section>
+      <p class="dashboard-status" id="dashboard-status" role="status" aria-live="polite"></p>
 
       <section class="metric-grid" aria-label="Learning summary">
         <article class="metric-card">
           <div class="metric-icon purple">◎</div>
-          <div><small>Skills Identified</small><strong>12</strong><span class="metric-trend">+3 this month</span></div>
+          <div><small>Enrolled Courses</small><strong id="enrolled-count">—</strong><span class="metric-trend">Currently learning</span></div>
         </article>
         <article class="metric-card">
           <div class="metric-icon green">✓</div>
-          <div><small>Completed Courses</small><strong>8</strong><span class="metric-trend">2 in progress</span></div>
+          <div><small>Completed Courses</small><strong id="completed-count">—</strong><span class="metric-trend">Courses completed</span></div>
         </article>
         <article class="metric-card">
           <div class="metric-icon coral">◷</div>
-          <div><small>Learning Progress</small><strong>68%</strong><span class="metric-trend">+12% overall</span></div>
+          <div><small>Learning Progress</small><strong id="overall-progress">—</strong><span class="metric-trend">Average completion</span></div>
         </article>
         <article class="metric-card">
           <div class="metric-icon blue">⌁</div>
-          <div><small>Career Matches</small><strong>5</strong><span class="metric-trend">3 strong matches</span></div>
+          <div><small>Assessment Average</small><strong id="assessment-average">—</strong><span class="metric-trend">Across assessments</span></div>
         </article>
       </section>
 
-      <section class="dashboard-grid">
-        <article class="panel progress-panel">
-          <div class="panel-heading">
-            <div><p>Learning Overview</p><h2>Weekly Progress</h2></div>
-            <select aria-label="Progress period"><option>Last 7 days</option><option>Last month</option></select>
-          </div>
-          <div class="chart-wrap">
-            <div class="chart-y"><span>10h</span><span>8h</span><span>6h</span><span>4h</span><span>2h</span><span>0h</span></div>
-            <div class="bar-chart" aria-label="Weekly learning hours">
-              <div class="bar-group"><div class="bar" style="height:42%"></div><span>Mon</span></div>
-              <div class="bar-group"><div class="bar" style="height:58%"></div><span>Tue</span></div>
-              <div class="bar-group"><div class="bar" style="height:50%"></div><span>Wed</span></div>
-              <div class="bar-group"><div class="bar" style="height:78%"></div><span>Thu</span></div>
-              <div class="bar-group active"><div class="bar" style="height:92%"><b>9h</b></div><span>Fri</span></div>
-              <div class="bar-group"><div class="bar" style="height:64%"></div><span>Sat</span></div>
-              <div class="bar-group"><div class="bar" style="height:34%"></div><span>Sun</span></div>
-            </div>
-          </div>
+      <section class="dashboard-grid dashboard-records-grid">
+        <article class="panel dashboard-panel" id="enrolled-courses">
+          <div class="panel-heading"><div><p>Pick up where you left off</p><h2>Enrolled Courses</h2></div></div>
+          <div class="dashboard-record-list" id="enrolled-course-list" aria-live="polite"></div>
         </article>
 
-        <article class="panel profile-panel">
-          <div class="profile-cover"></div>
-          <div class="profile-details">
-            <span class="profile-avatar large" id="profile-avatar">AS</span>
-            <h2 id="profile-name">Aisha Student</h2>
-            <p>Computer Science Student</p>
-            <div class="profile-meta"><span><b>12</b><small>Skills</small></span><span><b>8</b><small>Courses</small></span><span><b>68%</b><small>Progress</small></span></div>
+        <article class="panel dashboard-panel student-details-panel">
+          <div class="panel-heading"><div><p>Your account</p><h2>Student Details</h2></div></div>
+          <div class="student-details-list">
+            <div><small>Full name</small><strong id="student-name">—</strong></div>
+            <div><small>Email</small><strong id="student-email">—</strong></div>
+            <div><small>Phone</small><strong id="student-phone">—</strong></div>
+            <div><small>Education</small><strong id="student-education">—</strong></div>
+            <div><small>Field of study</small><strong id="student-field">—</strong></div>
           </div>
         </article>
       </section>
 
-      <section class="dashboard-grid lower-grid">
-        <article class="panel careers-panel">
-          <div class="panel-heading"><div><p>Based on your skills</p><h2>Recommended Careers</h2></div><a href="index.html#courses">View all →</a></div>
-          <div class="career-list">
-            <a class="career-match" href="index.html#courses"><span class="career-symbol code">‹/›</span><div><strong>Front-end Developer</strong><small>Design · Development</small></div><b>92% match</b></a>
-            <a class="career-match" href="index.html#courses"><span class="career-symbol design">◉</span><div><strong>UI/UX Designer</strong><small>Creative · Research</small></div><b>88% match</b></a>
-            <a class="career-match" href="index.html#courses"><span class="career-symbol data">▥</span><div><strong>Data Analyst</strong><small>Business · Analytics</small></div><b>84% match</b></a>
-          </div>
+      <section class="dashboard-grid dashboard-records-grid dashboard-followup">
+        <article class="panel dashboard-panel">
+          <div class="panel-heading"><div><p>Your learning milestones</p><h2>Completed Courses</h2></div></div>
+          <div class="dashboard-record-list" id="completed-course-list" aria-live="polite"></div>
         </article>
 
-        <article class="panel activity-panel" id="recent">
-          <div class="panel-heading"><div><p>Latest updates</p><h2>Recent Activities</h2></div></div>
-          <div class="activity-list">
-            <div class="activity-item"><span class="activity-icon completed">✓</span><div><strong>Course completed</strong><p>Design Fundamentals</p><small>Today, 10:30 AM</small></div></div>
-            <div class="activity-item"><span class="activity-icon skill">◎</span><div><strong>New skill identified</strong><p>Prototyping</p><small>Yesterday</small></div></div>
-            <div class="activity-item"><span class="activity-icon course">▣</span><div><strong>Started a course</strong><p>Usability Testing</p><small>18 Dec 2026</small></div></div>
-          </div>
+        <article class="panel dashboard-panel">
+          <div class="panel-heading"><div><p>Track your results</p><h2>Assessment Scores</h2></div></div>
+          <div class="dashboard-record-list" id="assessment-score-list" aria-live="polite"></div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid dashboard-records-grid dashboard-followup">
+        <article class="panel dashboard-panel dashboard-wide-panel">
+          <div class="panel-heading"><div><p>Based on your latest assessment results</p><h2>Skill Profile</h2></div></div>
+          <div class="dashboard-skill-list" id="skill-profile-list" aria-live="polite"></div>
+        </article>
+      </section>
+
+      <section class="dashboard-grid dashboard-records-grid dashboard-followup">
+        <article class="panel dashboard-panel dashboard-wide-panel">
+          <div class="panel-heading"><div><p>Matched to your skills and field of study</p><h2>Recommended Courses</h2></div></div>
+          <div class="dashboard-recommendations" id="recommended-course-list" aria-live="polite"></div>
         </article>
       </section>
     </div>

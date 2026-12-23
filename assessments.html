@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assessments | SkillBridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dashboard-page">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand sidebar-brand" href="index.html" aria-label="SkillBridge home">
+      <span class="logo"><svg viewBox="0 0 40 40"><path d="M20 4.5c-7.5 0-13.5 6-13.5 13.5C6.5 28 20 36 20 36S33.5 28 33.5 18C33.5 10.5 27.5 4.5 20 4.5Z" fill="currentColor"/><path d="m13.5 19 4 4 8.5-9" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>Skill<span>Bridge</span></span>
+    </a>
+    <nav class="sidebar-nav" aria-label="Dashboard navigation">
+      <a href="dashboard.html"><span>▦</span>Dashboard</a>
+      <a href="student-profile.html"><span>◎</span>My Profile</a>
+      <a href="courses.html"><span>▣</span>My Courses</a>
+      <a href="career-recommendations.html"><span>⌁</span>Career Paths</a>
+      <a href="learning-roadmap.html"><span>◇</span>Learning Roadmap</a>
+      <a href="mock-interview.html"><span>◉</span>Mock Interview</a>
+      <a class="active" href="assessments.html"><span>◫</span>Assessments</a>
+      <a href="resume-analyzer.html"><span>▤</span>Resume Analyzer</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <form method="post" action="/api/logout"><button type="submit"><span>↪</span>Log out</button></form>
+    </div>
+  </aside>
+
+  <main class="dashboard-main">
+    <header class="dashboard-header">
+      <button class="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="false">☰</button>
+      <div></div>
+      <div class="header-profile">
+        <span class="profile-avatar" id="header-avatar">S</span>
+        <div><strong id="header-name">Student</strong><small>Student</small></div>
+      </div>
+    </header>
+
+    <div class="dashboard-content assessment-page">
+      <section class="welcome-row">
+        <div>
+          <p class="dashboard-date">Check your skills</p>
+          <h1>Assessments</h1>
+          <p>Answer each question to see your results and skill insights.</p>
+        </div>
+      </section>
+      <p class="assessment-status" id="assessment-status" role="status" aria-live="polite"></p>
+
+      <section id="assessment-catalog" class="assessment-catalog" aria-label="Available assessments"></section>
+
+      <section id="assessment-taking" class="panel assessment-taking" hidden>
+        <div class="panel-heading">
+          <div><p id="assessment-field"></p><h2 id="assessment-title"></h2></div>
+          <button type="button" class="button secondary" id="assessment-cancel">Back to assessments</button>
+        </div>
+        <p id="assessment-description" class="assessment-description"></p>
+        <form id="assessment-form">
+          <div id="assessment-questions"></div>
+          <button class="button primary assessment-submit" type="submit">Submit answers</button>
+        </form>
+      </section>
+
+      <section id="assessment-results" class="panel assessment-results" hidden>
+        <div class="panel-heading">
+          <div><p>Your latest attempt</p><h2>Assessment Results</h2></div>
+        </div>
+        <p id="assessment-score" class="assessment-score"></p>
+        <div class="assessment-skill-groups">
+          <section><h3>Strong skills</h3><div id="strong-skills"></div></section>
+          <section><h3>Developing</h3><div id="developing-skills"></div></section>
+          <section><h3>Needs practice</h3><div id="weak-skills"></div></section>
+        </div>
+        <div class="assessment-result-actions">
+          <button type="button" class="button primary" id="assessment-retake">Retake assessment</button>
+          <button type="button" class="button secondary" id="assessment-back">All assessments</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="assessments.js"></script>
+</body>
+</html>

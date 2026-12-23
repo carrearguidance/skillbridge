@@ -43,7 +43,7 @@
 
         <form id="registration-form" novalidate>
           <div class="form-field">
-            <label for="student-name">Student name</label>
+            <label for="student-name">Full name</label>
             <input id="student-name" name="studentName" type="text" placeholder="Enter your full name" autocomplete="name" required>
             <small class="field-error"></small>
           </div>
@@ -51,6 +51,12 @@
           <div class="form-field">
             <label for="email">Email address</label>
             <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            <small class="field-error"></small>
+          </div>
+
+          <div class="form-field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" placeholder="Enter your phone number" autocomplete="tel" inputmode="tel" required>
             <small class="field-error"></small>
           </div>
 
@@ -91,8 +97,9 @@
             </div>
           </fieldset>
 
+          <p id="registration-status" class="registration-status" role="status" aria-live="polite"></p>
           <button class="register-button" type="submit">Register <span>→</span></button>
-          <p class="login-prompt">Already have an account? <a href="index.html#login">Login</a></p>
+          <p class="login-prompt">Already have an account? <a href="login.html">Login</a></p>
         </form>
       </div>
     </section>
